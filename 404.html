@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — Guilherme L. Azevedo</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: rgba(31, 35, 40, 0.14);
+      --accent: #0969da;
+      --accent-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --border: rgba(230, 237, 243, 0.14);
+        --accent: #58a6ff;
+        --accent-fg: #0d1117;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --border: rgba(230, 237, 243, 0.14);
+      --accent: #58a6ff;
+      --accent-fg: #0d1117;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Onest", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .code {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.9375rem;
+    }
+    h1 {
+      margin: 8px 0 12px;
+      font-family: "Onest", system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    p { margin: 0 0 24px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    a.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="card">
+    <div class="code">404</div>
+    <h1 id="t-title">Page not found</h1>
+    <p id="t-lead">This URL does not match any page on the portfolio. Use the links below to head back.</p>
+    <div class="actions">
+      <a class="primary" id="link-home" href="./">Go to Home</a>
+      <a id="link-about" href="about/">About</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var lang = 'en';
+      try {
+        var saved = localStorage.getItem('portfolio_lang');
+        if (saved === 'pt' || saved === 'en') {
+          lang = saved;
+        } else {
+          var langs = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i] || '').toLowerCase();
+            if (c.indexOf('pt') === 0) { lang = 'pt'; break; }
+            if (c.indexOf('en') === 0) { lang = 'en'; break; }
+          }
+        }
+      } catch (_) {}
+
+      if (lang === 'pt') {
+        document.documentElement.lang = 'pt-BR';
+        document.title = 'Página não encontrada — Guilherme L. Azevedo';
+        document.getElementById('t-title').textContent = 'Página não encontrada';
+        document.getElementById('t-lead').textContent = 'Esta URL não corresponde a nenhuma página do portfólio. Use os links abaixo para voltar.';
+        document.getElementById('link-home').textContent = 'Ir para o Início';
+        document.getElementById('link-about').textContent = 'Sobre';
+      }
+
+      if (window.location.pathname.indexOf('/portfolio/') === 0) {
+        document.getElementById('link-home').href = '../'.repeat(Math.max(0, window.location.pathname.split('/').length - 3)) || './';
+        document.getElementById('link-about').href = (document.getElementById('link-home').getAttribute('href')) + 'about/';
+      }
+    })();
+  </script>
+</body>
+</html>

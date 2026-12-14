@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guilherme L. Azevedo — Data Engineer</title>
+  <meta name="description" content="Data Engineering portfolio of Guilherme L. Azevedo: ETL/ELT pipelines, dbt &amp; PostgreSQL/PostGIS data modeling, and engineering projects.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('portfolio_lang');
+        if (!l) {
+          var langs = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i] || '').toLowerCase();
+            if (c.indexOf('pt') === 0) { l = 'pt'; break; }
+            if (c.indexOf('en') === 0) { l = 'en'; break; }
+          }
+        }
+        document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">Guilherme L. Azevedo</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#work" aria-current="page" data-i18n="nav.work">Work</a></li>
+          <li><a href="about/" data-i18n="nav.about">About</a></li>
+        </ul>
+        <div class="header-controls">
+          <div class="resume-mini">
+            <span data-i18n="nav.resumeLabel">Resume</span>:
+            <a href="assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">EN</a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">PT</a>
+          </div>
+          <div class="seg-toggle" role="group" data-i18n-aria="nav.langAria" aria-label="Language selector">
+            <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="nav.themeAria" aria-label="Toggle color theme">Theme: Auto</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 data-i18n="home.headline">Data Engineer building spatial pipelines and Linux systems tools</h1>
+          <p class="hero-lead" data-i18n="home.lead">Focused on reproducible batch ingestion with Apache Airflow, layered SQL modeling in dbt, and observable PostgreSQL/PostGIS warehouses — alongside systems and Linux tools built from scratch.</p>
+          <div class="hero-actions">
+            <div class="resume-pill">
+              <span class="resume-pill-label" data-i18n="home.resumePillLabel">Resume (PDF)</span>
+              <a href="assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="home.resumeEn">English</a>
+              <a href="assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="home.resumePt">Português</a>
+            </div>
+            <div class="inline-links">
+              <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+              </a>
+              <a href="mailto:guilhermeazevedo2212@gmail.com">guilhermeazevedo2212@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pipeline-spec" aria-label="Warehouse pipeline summary">
+          <div class="pipeline-spec-head">
+            <p class="pipeline-spec-title" data-i18n="home.specTitle">Warehouse architecture</p>
+            <span class="pipeline-spec-badge" data-i18n="home.specBadge">Airflow + dbt</span>
+          </div>
+          <ol class="pipeline-stages">
+            <li class="pipeline-stage">
+              <span class="pipeline-stage-layer" data-i18n="home.spec1Layer">01 · Ingestion</span>
+              <span class="pipeline-stage-tool" data-i18n="home.spec1Tool">Airflow DAGs → raw</span>
+            </li>
+            <li class="pipeline-stage">
+              <span class="pipeline-stage-layer" data-i18n="home.spec2Layer">02 · Publish</span>
+              <span class="pipeline-stage-tool" data-i18n="home.spec2Tool">OID-safe bronze_*</span>
+            </li>
+            <li class="pipeline-stage">
+              <span class="pipeline-stage-layer" data-i18n="home.spec3Layer">03 · Transform</span>
+              <span class="pipeline-stage-tool" data-i18n="home.spec3Tool">dbt + PostGIS silver_*</span>
+            </li>
+            <li class="pipeline-stage">
+              <span class="pipeline-stage-layer" data-i18n="home.spec4Layer">04 · Serve</span>
+              <span class="pipeline-stage-tool" data-i18n="home.spec4Tool">gold matviews + grants</span>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="de-experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="de-experience-heading" data-i18n="home.deSectionTitle">Data Engineering Experience</h2>
+          <p class="section-subtitle" data-i18n="home.deSectionSubtitle">Production pipeline work while standalone public data-engineering repositories are prepared for this portfolio</p>
+        </div>
+        <div class="de-panel">
+          <div>
+            <h3 data-i18n="home.deRoleTitle">Data Engineering — Pipelines &amp; Analytical Modeling</h3>
+            <p class="de-role-meta" data-i18n="home.deRoleMeta">Batch Ingestion · Analytical Warehouse · Spatial SQL</p>
+            <ul class="clean-list">
+              <li data-i18n="home.deBullet1">Automated public dataset ingestion workflows with Apache Airflow, enforcing idempotent staging-to-target publishing and schema contract checks.</li>
+              <li data-i18n="home.deBullet2">Modeled layered bronze-to-gold warehouse tables and materialized views in dbt over PostgreSQL/PostGIS.</li>
+              <li data-i18n="home.deBullet3">Profiled heavy spatial joins, indexing strategies, and query plans across production analytical workloads.</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h4 data-i18n="home.deStackTitle">Core Data Stack</h4>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">SQL</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">PostGIS</li>
+              <li class="tag">dbt</li>
+              <li class="tag">Apache Airflow</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Linux</li>
+              <li class="tag">GitLab CI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="de-projects-section" aria-labelledby="de-projects-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="de-projects-heading" data-i18n="home.deProjectsTitle">Data Engineering Projects</h2>
+          <p class="section-subtitle" data-i18n="home.deProjectsSubtitle">End-to-end pipelines, modeling repositories, and reproducible benchmarks</p>
+        </div>
+        <div class="projects-grid" id="de-projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="additional-work-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="additional-work-heading" data-i18n="home.addTitle">Additional Engineering Work</h2>
+          <p class="section-subtitle" data-i18n="home.addSubtitle">A Linux desktop Bluetooth daemon and a C-- compiler built outside the data warehouse</p>
+        </div>
+        <div class="projects-grid" id="additional-projects-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Guilherme L. Azevedo · Static HTML/CSS/JS on GitHub Pages</span>
+      <div class="inline-links">
+        <a href="assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">Resume (EN)</a>
+        <a href="assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">Currículo (PT)</a>
+        <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:guilhermeazevedo2212@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

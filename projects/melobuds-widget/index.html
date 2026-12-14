@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melobuds Taskbar Widget — Case Study | Guilherme L. Azevedo</title>
+  <meta name="description" content="Zero-dependency Linux system tray daemon and CLI for QCY Melobuds ANC (HT05) over BlueZ D-Bus.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('portfolio_lang');
+        if (!l) {
+          var langs = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i] || '').toLowerCase();
+            if (c.indexOf('pt') === 0) { l = 'pt'; break; }
+            if (c.indexOf('en') === 0) { l = 'en'; break; }
+          }
+        }
+        document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body data-page="melobuds">
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">Guilherme L. Azevedo</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../../#work" aria-current="page" data-i18n="nav.work">Work</a></li>
+          <li><a href="../../about/" data-i18n="nav.about">About</a></li>
+        </ul>
+        <div class="header-controls">
+          <div class="resume-mini">
+            <span data-i18n="nav.resumeLabel">Resume</span>:
+            <a href="../../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">EN</a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="../../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">PT</a>
+          </div>
+          <div class="seg-toggle" role="group" data-i18n-aria="nav.langAria" aria-label="Language selector">
+            <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="nav.themeAria" aria-label="Toggle color theme">Theme: Auto</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container measure">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../" data-i18n="caseCommon.breadcrumbHome">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../#work" data-i18n="caseCommon.breadcrumbWork">Additional Work</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="melobuds.title">Melobuds Taskbar Widget</span>
+        </nav>
+        <h1 data-i18n="melobuds.title">Melobuds Taskbar Widget</h1>
+        <p class="page-lead" data-i18n="melobuds.lead">Lightweight, zero-dependency Linux system tray daemon and CLI to monitor battery and control ANC &amp; Game Mode on QCY Melobuds ANC (HT05) over BlueZ D-Bus.</p>
+        <ul class="tag-list">
+          <li class="tag">Python 3</li>
+          <li class="tag">BlueZ D-Bus</li>
+          <li class="tag">BLE GATT (0xA001)</li>
+          <li class="tag">Gio / DBusMenu</li>
+          <li class="tag">MIT</li>
+        </ul>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/GuiAzevedo04/melobuds_taskbar_widget" target="_blank" rel="noopener noreferrer" data-i18n="caseCommon.viewRepo">View on GitHub</a>
+          <a class="btn" href="../../#work" data-i18n="caseCommon.backHome">Back to all work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container measure">
+        <h2 data-i18n="caseCommon.problemTitle">Problem &amp; Goal</h2>
+        <p data-i18n="melobuds.p1">On Linux desktops, the QCY HT05 earbuds expose only basic Bluetooth audio profiles; checking per-earbud battery or switching ANC scenes and Game Mode normally requires opening the vendor phone app.</p>
+        <p data-i18n="melobuds.p2">This project talks directly to the earbuds over BlueZ D-Bus on Ubuntu/GNOME, providing both an always-available tray indicator and a scriptable CLI using only system Python (python3-gi and python3-dbus).</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container measure">
+        <h2 data-i18n="caseCommon.archTitle">Architecture &amp; Implementation</h2>
+        <ul class="clean-list">
+          <li data-i18n="melobuds.a1">Pure-Gio StatusNotifierItem + DBusMenu daemon (tray.py) displaying battery % and active ANC/Game Mode directly in the panel and tooltip.</li>
+          <li data-i18n="melobuds.a2">Custom BLE advertisement and 0xA001 GATT TLV frame codec (proto.py) with local MAC caching.</li>
+          <li data-i18n="melobuds.a3">Persistent BLE GATT link that auto-attaches on earbud connection so menu toggles are instant and physical earbud taps update the tray state in real time.</li>
+          <li data-i18n="melobuds.a4">CLI (cli.py) for scanning advertisements, querying status, setting ANC scenes/levels (Noisy, Commuting, Indoor, Transparency), and toggling Game Mode, backed by unittest suites.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container measure">
+        <h2 data-i18n="caseCommon.decisionsTitle">Engineering Decisions &amp; Trade-offs</h2>
+        <ul class="clean-list">
+          <li data-i18n="melobuds.d1">Pure-Gio D-Bus instead of GTK/AppIndicator wrapper libraries: avoids deprecated bindings and extra pip packages on Ubuntu 24.04 / GNOME 46.</li>
+          <li data-i18n="melobuds.d2">Separated protocol codec (proto.py) from D-Bus I/O (ble.py, tray.py) so packet encoding/decoding and tray menu state can be tested deterministically without hardware attached.</li>
+          <li data-i18n="melobuds.d3">Built-in EN / PT-BR localization (i18n.py) persisted in XDG config and a --install-autostart flag for login startup.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 data-i18n="caseCommon.visualsTitle">Visuals</h2>
+        <div class="figure-grid two-col">
+          <figure class="zoomable-figure">
+            <button type="button" class="figure-trigger" aria-label="Expand screenshot">
+              <img src="../../assets/images/melobuds-indicator.png" alt="GNOME top-bar indicator" data-i18n-alt="melobuds.fig1" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="fig-text" data-i18n="melobuds.fig1">GNOME top-bar indicator showing live battery percentage and active mode badge</span>
+              <span class="zoom-hint" data-i18n="caseCommon.zoomHint">Expand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="zoomable-figure">
+            <button type="button" class="figure-trigger" aria-label="Expand screenshot">
+              <img src="../../assets/images/melobuds-menu.png" alt="DBusMenu tray popup" data-i18n-alt="melobuds.fig2" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="fig-text" data-i18n="melobuds.fig2">DBusMenu tray popup with per-earbud battery (L/R), ANC scene/level submenus, Game Mode toggle, and Wake BLE action</span>
+              <span class="zoom-hint" data-i18n="caseCommon.zoomHint">Expand</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button type="button" class="icon-btn" id="lightbox-close" data-i18n="caseCommon.closeLightbox">Close</button>
+    </div>
+    <div class="lightbox-body" id="lightbox-stage"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Guilherme L. Azevedo · Static HTML/CSS/JS on GitHub Pages</span>
+      <div class="inline-links">
+        <a href="../../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">Resume (EN)</a>
+        <a href="../../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">Currículo (PT)</a>
+        <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:guilhermeazevedo2212@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
