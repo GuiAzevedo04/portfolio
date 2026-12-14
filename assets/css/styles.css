@@ -322,31 +322,6 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.resume-mini {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.resume-mini a {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent);
-  padding: 4px 2px;
-}
-
-.resume-mini .sep {
-  color: var(--border-strong);
-}
-
 .seg-toggle {
   display: inline-flex;
   border: 1px solid var(--border);
@@ -479,47 +454,6 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 24px;
-}
-
-.resume-pill {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.resume-pill-label {
-  padding: 10px 14px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text);
-  background: var(--surface-raised);
-  border-right: 1px solid var(--border);
-}
-
-.resume-pill a {
-  padding: 10px 16px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
-}
-
-.resume-pill a + a {
-  border-left: 1px solid var(--border);
-}
-
-.resume-pill a:hover {
-  background: var(--accent-soft);
-  color: var(--accent-soft-text);
-  text-decoration: none;
 }
 
 .inline-links {
@@ -1076,6 +1010,13 @@ pre.code-block {
   border-bottom: 1px solid var(--border);
 }
 
+.resume-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .resume-file-label {
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -1175,10 +1116,6 @@ pre.code-block {
     position: static;
   }
 
-  .resume-mini {
-    display: none;
-  }
-
   .hero {
     padding: 36px 0 36px;
   }
@@ -1203,7 +1140,6 @@ pre.code-block {
     text-align: left;
   }
 
-  .resume-pill a,
   .btn,
   .icon-btn {
     min-height: 44px;

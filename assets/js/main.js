@@ -4,6 +4,7 @@
   var i18nStore = window.PORTFOLIO_I18N;
   var projectsStore = window.PORTFOLIO_PROJECTS;
   var currentLang = i18nStore ? i18nStore.detectLanguage() : 'en';
+  var resumeLang = currentLang;
 
   function getNested(obj, path) {
     var parts = path.split('.');
@@ -301,16 +302,25 @@
 
     updateThemeButton();
     renderHomeProjects(lang, dict);
-    syncResumeViewer(lang, dict);
+    syncResumeViewer(resumeLang, dict);
   }
 
-  function syncResumeViewer(lang, dict) {
+  function syncResumeViewer(pdfLang, dict) {
     var stage = document.getElementById('resume-viewer-stage');
     if (!stage) return;
 
-    var fileName = lang === 'pt' ? 'resume-pt.pdf' : 'resume-en.pdf';
+    var fileName = pdfLang === 'pt' ? 'resume-pt.pdf' : 'resume-en.pdf';
+    var downloadName = pdfLang === 'pt'
+      ? 'Guilherme-Azevedo-Curriculo-PT.pdf'
+      : 'Guilherme-Azevedo-Resume-EN.pdf';
     var pdfHref = '../assets/resume/' + fileName;
     var embedSrc = pdfHref + '#view=FitH';
+    var ariaLabel = pdfLang === 'pt' ? dict.about.pdfAriaPt : dict.about.pdfAriaEn;
+
+    document.querySelectorAll('[data-resume-lang-btn]').forEach(function (btn) {
+      var isSelected = btn.getAttribute('data-resume-lang-btn') === pdfLang;
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
 
     var fileLabel = document.getElementById('resume-file-label');
     if (fileLabel) fileLabel.textContent = fileName;
@@ -318,13 +328,25 @@
     var openLink = document.getElementById('resume-open-link');
     if (openLink) openLink.setAttribute('href', pdfHref);
 
+    var downloadLink = document.getElementById('resume-download-link');
+    if (downloadLink) {
+      downloadLink.setAttribute('href', pdfHref);
+      downloadLink.setAttribute('download', downloadName);
+    }
+
     var fallbackOpen = document.getElementById('resume-fallback-open');
     if (fallbackOpen) fallbackOpen.setAttribute('href', pdfHref);
+
+    var fallbackDownload = document.getElementById('resume-fallback-download');
+    if (fallbackDownload) {
+      fallbackDownload.setAttribute('href', pdfHref);
+      fallbackDownload.setAttribute('download', downloadName);
+    }
 
     var obj = stage.querySelector('object.resume-embed');
     if (!obj) return;
 
-    obj.setAttribute('aria-label', dict.about.pdfAria);
+    obj.setAttribute('aria-label', ariaLabel);
     if (obj.getAttribute('data') === embedSrc) return;
 
     // Recreate <object> so browsers reload the swapped PDF instead of caching the prior data stream.
@@ -332,8 +354,7 @@
     newObj.className = 'resume-embed';
     newObj.setAttribute('type', 'application/pdf');
     newObj.setAttribute('data', embedSrc);
-    newObj.setAttribute('data-i18n-aria', 'about.pdfAria');
-    newObj.setAttribute('aria-label', dict.about.pdfAria);
+    newObj.setAttribute('aria-label', ariaLabel);
 
     while (obj.firstChild) {
       newObj.appendChild(obj.firstChild);
@@ -399,6 +420,17 @@
           localStorage.setItem('portfolio_lang', nextLang);
         } catch (_) {}
         applyLanguage(nextLang);
+      });
+    });
+
+    document.querySelectorAll('[data-resume-lang-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextPdfLang = btn.getAttribute('data-resume-lang-btn');
+        if (nextPdfLang !== 'en' && nextPdfLang !== 'pt') return;
+        resumeLang = nextPdfLang;
+        if (i18nStore && i18nStore[currentLang]) {
+          syncResumeViewer(resumeLang, i18nStore[currentLang]);
+        }
       });
     });
 

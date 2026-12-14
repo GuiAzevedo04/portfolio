@@ -28,22 +28,17 @@
       skip: 'Skip to content',
       work: 'Work',
       about: 'About',
-      resumeLabel: 'Resume',
+      resume: 'Resume',
       themeAuto: 'Theme: Auto',
       themeLight: 'Theme: Light',
       themeDark: 'Theme: Dark',
       themeAria: 'Toggle color theme',
       langAria: 'Language selector'
     },
-    footer: {
-      note: 'Guilherme L. Azevedo · Static HTML/CSS/JS on GitHub Pages'
-    },
     home: {
       headline: 'Data Engineer building spatial pipelines and Linux systems tools',
       lead: 'Focused on reproducible batch ingestion with Apache Airflow, layered SQL modeling in dbt, and observable PostgreSQL/PostGIS warehouses — alongside systems and Linux tools built from scratch.',
-      resumePillLabel: 'Resume (PDF)',
-      resumeEn: 'English',
-      resumePt: 'Português',
+      viewResume: 'Resume',
       specTitle: 'Warehouse architecture',
       specBadge: 'Airflow + dbt',
       spec1Layer: '01 · Ingestion',
@@ -77,11 +72,12 @@
       title: 'About',
       lead: 'Data Engineer working with Python, SQL, dbt, Airflow, and PostgreSQL/PostGIS — with strong roots in systems programming, Linux tooling, and dependency-light software.',
       resumeTitle: 'Resume',
-      resumeSubtitle: 'Automatically switches with the EN / PT selector. On mobile browsers, use Open or Download below.',
+      resumeSubtitle: 'Choose the resume language below independently of the site language. On mobile browsers, use Open or Download.',
+      resumeLangAria: 'Resume language',
       openPdf: 'Open PDF',
-      downloadEn: 'Download EN',
-      downloadPt: 'Download PT',
-      pdfAria: 'Embedded resume PDF preview (English)',
+      downloadPdf: 'Download PDF',
+      pdfAriaEn: 'Embedded resume PDF preview (English)',
+      pdfAriaPt: 'Embedded resume PDF preview (Portuguese)',
       pdfFallbackText: 'Inline PDF preview is not available in this browser (or the PDF file has not been uploaded yet).'
     },
     caseCommon: {
@@ -164,22 +160,17 @@
       skip: 'Ir para o conteúdo',
       work: 'Projetos',
       about: 'Sobre',
-      resumeLabel: 'Currículo',
+      resume: 'Currículo',
       themeAuto: 'Tema: Auto',
       themeLight: 'Tema: Claro',
       themeDark: 'Tema: Escuro',
       themeAria: 'Alternar tema de cores',
       langAria: 'Seletor de idioma'
     },
-    footer: {
-      note: 'Guilherme L. Azevedo · HTML/CSS/JS estático no GitHub Pages'
-    },
     home: {
       headline: 'Engenheiro de Dados construindo pipelines espaciais e ferramentas Linux',
       lead: 'Foco em ingestão em lote reprodutível com Apache Airflow, modelagem SQL em camadas no dbt e warehouses PostgreSQL/PostGIS observáveis — além de utilitários de sistema desenvolvidos do zero.',
-      resumePillLabel: 'Currículo (PDF)',
-      resumeEn: 'English',
-      resumePt: 'Português',
+      viewResume: 'Currículo',
       specTitle: 'Arquitetura do warehouse',
       specBadge: 'Airflow + dbt',
       spec1Layer: '01 · Ingestão',
@@ -213,11 +204,12 @@
       title: 'Sobre',
       lead: 'Engenheiro de Dados com foco em Python, SQL, dbt, Airflow e PostgreSQL/PostGIS — com base sólida em programação de sistemas, ferramentas Linux e software enxuto.',
       resumeTitle: 'Currículo',
-      resumeSubtitle: 'Alterna automaticamente com o seletor EN / PT. Em navegadores móveis, use Abrir ou Baixar abaixo.',
+      resumeSubtitle: 'Escolha o idioma do currículo abaixo de forma independente do site. Em navegadores móveis, use Abrir ou Baixar.',
+      resumeLangAria: 'Idioma do currículo',
       openPdf: 'Abrir PDF',
-      downloadEn: 'Baixar EN',
-      downloadPt: 'Baixar PT',
-      pdfAria: 'Visualização embutida do currículo em PDF (Português)',
+      downloadPdf: 'Baixar PDF',
+      pdfAriaEn: 'Visualização embutida do currículo em PDF (Inglês)',
+      pdfAriaPt: 'Visualização embutida do currículo em PDF (Português)',
       pdfFallbackText: 'A visualização embutida de PDF não está disponível neste navegador (ou o arquivo PDF ainda não foi enviado).'
     },
     caseCommon: {

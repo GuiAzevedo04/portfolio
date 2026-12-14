@@ -37,12 +37,6 @@
           <li><a href="./" aria-current="page" data-i18n="nav.about">About</a></li>
         </ul>
         <div class="header-controls">
-          <div class="resume-mini">
-            <span data-i18n="nav.resumeLabel">Resume</span>:
-            <a href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">EN</a>
-            <span class="sep" aria-hidden="true">|</span>
-            <a href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">PT</a>
-          </div>
           <div class="seg-toggle" role="group" data-i18n-aria="nav.langAria" aria-label="Language selector">
             <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
             <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
@@ -77,32 +71,36 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="about-resume-heading">
+    <section class="section" id="resume" aria-labelledby="about-resume-heading">
       <div class="container">
         <div class="section-header">
           <h2 id="about-resume-heading" data-i18n="about.resumeTitle">Resume</h2>
-          <p class="section-subtitle" data-i18n="about.resumeSubtitle">Automatically switches with the EN / PT selector. On mobile browsers, use Open or Download below.</p>
+          <p class="section-subtitle" data-i18n="about.resumeSubtitle">Choose the resume language below independently of the site language. On mobile browsers, use Open or Download.</p>
         </div>
         <div class="resume-viewer">
           <div class="resume-toolbar">
-            <span class="resume-file-label" id="resume-file-label">resume-en.pdf</span>
+            <div class="resume-toolbar-meta">
+              <div class="seg-toggle" role="group" data-i18n-aria="about.resumeLangAria" aria-label="Resume language">
+                <button type="button" data-resume-lang-btn="en" aria-pressed="true">EN</button>
+                <button type="button" data-resume-lang-btn="pt" aria-pressed="false">PT</button>
+              </div>
+              <span class="resume-file-label" id="resume-file-label">resume-en.pdf</span>
+            </div>
             <div class="resume-toolbar-actions">
               <a class="btn btn-primary" id="resume-open-link" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="about.openPdf">Open PDF</span>
                 <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
               </a>
-              <a class="btn" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadEn">Download EN</a>
-              <a class="btn" href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="about.downloadPt">Download PT</a>
+              <a class="btn" id="resume-download-link" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadPdf">Download PDF</a>
             </div>
           </div>
           <div class="resume-stage" id="resume-viewer-stage">
-            <object class="resume-embed" data="../assets/resume/resume-en.pdf#view=FitH" type="application/pdf" data-i18n-aria="about.pdfAria" aria-label="Embedded resume PDF preview (English)">
+            <object class="resume-embed" data="../assets/resume/resume-en.pdf#view=FitH" type="application/pdf" aria-label="Embedded resume PDF preview (English)">
               <div class="resume-fallback">
                 <p data-i18n="about.pdfFallbackText">Inline PDF preview is not available in this browser (or the PDF file has not been uploaded yet).</p>
                 <div class="resume-fallback-actions">
                   <a class="btn btn-primary" id="resume-fallback-open" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer" data-i18n="about.openPdf">Open PDF</a>
-                  <a class="btn" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadEn">Download EN</a>
-                  <a class="btn" href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="about.downloadPt">Download PT</a>
+                  <a class="btn" id="resume-fallback-download" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadPdf">Download PDF</a>
                 </div>
               </div>
             </object>
@@ -114,10 +112,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span data-i18n="footer.note">Guilherme L. Azevedo · Static HTML/CSS/JS on GitHub Pages</span>
+      <span>Guilherme L. Azevedo</span>
       <div class="inline-links">
-        <a href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf">Resume (EN)</a>
-        <a href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf">Currículo (PT)</a>
+        <a href="#resume" data-i18n="nav.resume">Resume</a>
         <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:guilhermeazevedo2212@gmail.com">Email</a>
