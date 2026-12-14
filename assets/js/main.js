@@ -127,7 +127,7 @@
     return svg;
   }
 
-  function createCmmDiagramSvg(altText) {
+  function createCmmDiagramSvg(altText, dict) {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 360 210');
@@ -137,11 +137,11 @@
     svg.style.height = '100%';
 
     var boxes = [
-      { x: 18, y: 24, w: 94, h: 48, title: 'C-- Source', sub: 'teste.txt' },
+      { x: 18, y: 24, w: 94, h: 48, title: dict.cmm.diagSource, sub: 'teste.txt' },
       { x: 133, y: 24, w: 94, h: 48, title: 'Flex Lexer', sub: 'main.l' },
       { x: 248, y: 24, w: 94, h: 48, title: 'Bison LALR', sub: 'parser.y' },
-      { x: 64, y: 122, w: 112, h: 52, title: 'Scope Hash', sub: 'HASH_SIZE = 211' },
-      { x: 204, y: 122, w: 124, h: 52, title: '3-Address Code', sub: 't0 = 3 > 2' }
+      { x: 64, y: 122, w: 112, h: 52, title: dict.cmm.cardScopeHash, sub: 'HASH_SIZE = 211' },
+      { x: 204, y: 122, w: 124, h: 52, title: dict.cmm.cardTac, sub: 't0 = 3 > 2' }
     ];
 
     function addLine(x1, y1, x2, y2) {
@@ -211,7 +211,7 @@
     if (project.previewType === 'cmm-diagram') {
       var svgWrap = document.createElement('div');
       svgWrap.className = 'project-thumb-svg';
-      svgWrap.appendChild(createCmmDiagramSvg(copy.alt));
+      svgWrap.appendChild(createCmmDiagramSvg(copy.alt, dict));
       thumbLink.appendChild(svgWrap);
     } else if (project.image) {
       var img = document.createElement('img');
@@ -236,7 +236,7 @@
 
     var tagsList = document.createElement('ul');
     tagsList.className = 'tag-list';
-    (project.tags || []).forEach(function (tagText) {
+    (copy.tags || project.tags || []).forEach(function (tagText) {
       var li = document.createElement('li');
       li.className = 'tag';
       li.textContent = tagText;

@@ -18,10 +18,6 @@
       cmm: {
         title: 'C-- Compiler — Case Study | Guilherme L. Azevedo',
         description: 'Flex, Bison, and C compiler for a C++-inspired language targeting Three-Address Code (TAC).'
-      },
-      notFound: {
-        title: 'Page Not Found — Guilherme L. Azevedo',
-        description: 'The requested page could not be found.'
       }
     },
     nav: {
@@ -29,6 +25,9 @@
       work: 'Work',
       about: 'About',
       resume: 'Resume',
+      mainAria: 'Main navigation',
+      breadcrumbAria: 'Breadcrumb',
+      email: 'Email',
       themeAuto: 'Theme: Auto',
       themeLight: 'Theme: Light',
       themeDark: 'Theme: Dark',
@@ -39,6 +38,7 @@
       lead: 'Focused on reproducible batch ingestion with Apache Airflow, layered SQL modeling in dbt, and observable PostgreSQL/PostGIS warehouses — alongside systems and Linux tools built from scratch.',
       viewResume: 'Resume',
       specTitle: 'Warehouse architecture',
+      specAria: 'Warehouse pipeline summary',
       specBadge: 'Airflow + dbt',
       spec1Layer: '01 · Ingestion',
       spec1Tool: 'Airflow DAGs → raw',
@@ -62,8 +62,7 @@
       addTitle: 'Additional Engineering Work',
       addSubtitle: 'A Linux desktop Bluetooth daemon and a C-- compiler built outside the data warehouse',
       cardCaseStudy: 'Case study',
-      cardRepo: 'GitHub',
-      zoomHint: 'Click to expand'
+      cardRepo: 'GitHub'
     },
     about: {
       breadcrumbHome: 'Home',
@@ -74,6 +73,8 @@
       resumeSubtitle: 'Choose the resume language below independently of the site language. On mobile browsers, use Open or Download.',
       resumeLangLabel: 'Resume language',
       resumeLangAria: 'Resume language',
+      langEn: 'English',
+      langPt: 'Portuguese',
       openPdf: 'Open PDF',
       downloadPdf: 'Download PDF',
       pdfAriaEn: 'Embedded resume PDF preview (English)',
@@ -90,6 +91,7 @@
       decisionsTitle: 'Engineering Decisions & Trade-offs',
       visualsTitle: 'Visuals',
       zoomHint: 'Expand',
+      expandAria: 'Expand screenshot',
       closeLightbox: 'Close'
     },
     melobuds: {
@@ -120,16 +122,17 @@
       d2: 'Scope stack of prime-sized hash tables: isolates block-level variable declarations cleanly and frees symbol memory immediately when exiting a block.',
       d3: 'Explicit Ttype semantic union in Bison: carries both semantic type info and generated temporary/label names through expression rules without global state workarounds.',
       diagTitle: 'Compiler Pipeline (C-- → Three-Address Code)',
+      diagAria: 'Compiler pipeline diagram: C-- Source to Flex Lexer to Bison LALR Parser to Scoped Hash Table and Three-Address Code IR',
+      diagSource: 'C-- Source',
+      diagInput: 'input stream',
+      diagTac: 'Three-Address Code',
+      diagScopeStack: 'Scope Stack (HASH_SIZE = 211)',
+      cardScopeHash: 'Scope Hash',
+      cardTac: '3-Address Code',
+      tagTac: 'Three-Address Code',
       diagCaption: 'End-to-end compilation stages implemented across main.l, parser.y, and codintermediario.c',
       codeInTitle: 'Sample C-- input',
       codeOutTitle: 'Generated Three-Address Code (3AC)'
-    },
-    notFound: {
-      eyebrow: '404',
-      title: 'Page not found',
-      lead: 'This URL does not match any page on the portfolio. Use the links below to head back.',
-      homeBtn: 'Go to Home',
-      aboutBtn: 'About'
     }
   };
 
@@ -150,10 +153,6 @@
       cmm: {
         title: 'Compilador C-- — Estudo de Caso | Guilherme L. Azevedo',
         description: 'Compilador em Flex, Bison e C para uma linguagem inspirada em C++, gerando Código de Três Endereços (TAC).'
-      },
-      notFound: {
-        title: 'Página não encontrada — Guilherme L. Azevedo',
-        description: 'A página solicitada não foi encontrada.'
       }
     },
     nav: {
@@ -161,6 +160,9 @@
       work: 'Projetos',
       about: 'Sobre',
       resume: 'Currículo',
+      mainAria: 'Navegação principal',
+      breadcrumbAria: 'Navegação estrutural',
+      email: 'E-mail',
       themeAuto: 'Tema: Auto',
       themeLight: 'Tema: Claro',
       themeDark: 'Tema: Escuro',
@@ -171,6 +173,7 @@
       lead: 'Foco em ingestão em lote reprodutível com Apache Airflow, modelagem SQL em camadas no dbt e warehouses PostgreSQL/PostGIS observáveis — além de utilitários de sistema desenvolvidos do zero.',
       viewResume: 'Currículo',
       specTitle: 'Arquitetura do warehouse',
+      specAria: 'Resumo do pipeline do warehouse',
       specBadge: 'Airflow + dbt',
       spec1Layer: '01 · Ingestão',
       spec1Tool: 'DAGs Airflow → raw',
@@ -194,8 +197,7 @@
       addTitle: 'Outros Projetos de Engenharia',
       addSubtitle: 'Um daemon Bluetooth para desktop Linux e um compilador C-- fora do data warehouse',
       cardCaseStudy: 'Estudo de caso',
-      cardRepo: 'GitHub',
-      zoomHint: 'Clique para ampliar'
+      cardRepo: 'GitHub'
     },
     about: {
       breadcrumbHome: 'Início',
@@ -206,6 +208,8 @@
       resumeSubtitle: 'Escolha o idioma do currículo abaixo de forma independente do site. Em navegadores móveis, use Abrir ou Baixar.',
       resumeLangLabel: 'Idioma do currículo',
       resumeLangAria: 'Idioma do currículo',
+      langEn: 'Inglês',
+      langPt: 'Português',
       openPdf: 'Abrir PDF',
       downloadPdf: 'Baixar PDF',
       pdfAriaEn: 'Visualização embutida do currículo em PDF (Inglês)',
@@ -222,6 +226,7 @@
       decisionsTitle: 'Decisões de Engenharia e Trade-offs',
       visualsTitle: 'Telas e Visuais',
       zoomHint: 'Ampliar',
+      expandAria: 'Ampliar captura de tela',
       closeLightbox: 'Fechar'
     },
     melobuds: {
@@ -252,16 +257,17 @@
       d2: 'Pilha de tabelas hash de tamanho primo: isola declarações por bloco e libera a memória dos símbolos imediatamente ao fechar o escopo.',
       d3: 'Struct Ttype explícita na união do Bison: transporta tipo semântico e nomes de temporários/labels pelas regras de expressão sem adaptações em estado global.',
       diagTitle: 'Pipeline do Compilador (C-- → Código de Três Endereços)',
+      diagAria: 'Diagrama do pipeline do compilador: Código C-- para Flex Lexer, Parser Bison LALR, Tabela Hash com Escopo e IR de Código de Três Endereços',
+      diagSource: 'Código C--',
+      diagInput: 'fluxo de entrada',
+      diagTac: 'Código 3 Endereços',
+      diagScopeStack: 'Pilha de Escopo (HASH_SIZE = 211)',
+      cardScopeHash: 'Hash de Escopo',
+      cardTac: 'Código 3 End.',
+      tagTac: 'Código de Três Endereços',
       diagCaption: 'Etapas completas de compilação implementadas entre main.l, parser.y e codintermediario.c',
       codeInTitle: 'Entrada de exemplo em C--',
       codeOutTitle: 'Código de Três Endereços (3AC) gerado'
-    },
-    notFound: {
-      eyebrow: '404',
-      title: 'Página não encontrada',
-      lead: 'Esta URL não corresponde a nenhuma página do portfólio. Use os links abaixo para voltar.',
-      homeBtn: 'Ir para o Início',
-      aboutBtn: 'Sobre'
     }
   };
 
