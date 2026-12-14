@@ -49,8 +49,53 @@
       : mode === 'dark'
         ? dict.nav.themeDark
         : dict.nav.themeAuto;
-    btn.textContent = label;
-    btn.setAttribute('aria-label', dict.nav.themeAria);
+    btn.textContent = '';
+    btn.appendChild(createThemeIconSvg(mode));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  }
+
+  function createThemeIconSvg(mode) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'icon-inline');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    if (mode === 'light') {
+      var sun = document.createElementNS(ns, 'circle');
+      sun.setAttribute('cx', '8');
+      sun.setAttribute('cy', '8');
+      sun.setAttribute('r', '3');
+      var rays = document.createElementNS(ns, 'path');
+      rays.setAttribute('d', 'M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1');
+      svg.appendChild(sun);
+      svg.appendChild(rays);
+    } else if (mode === 'dark') {
+      var moon = document.createElementNS(ns, 'path');
+      moon.setAttribute('d', 'M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z');
+      svg.appendChild(moon);
+    } else {
+      var screen = document.createElementNS(ns, 'rect');
+      screen.setAttribute('x', '2');
+      screen.setAttribute('y', '2.5');
+      screen.setAttribute('width', '12');
+      screen.setAttribute('height', '8.5');
+      screen.setAttribute('rx', '1.5');
+      var base = document.createElementNS(ns, 'path');
+      base.setAttribute('d', 'M5.5 13.5h5');
+      var stand = document.createElementNS(ns, 'path');
+      stand.setAttribute('d', 'M8 11v2.5');
+      svg.appendChild(screen);
+      svg.appendChild(base);
+      svg.appendChild(stand);
+    }
+    return svg;
   }
 
   function createIconSvg(kind) {

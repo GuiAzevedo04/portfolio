@@ -373,6 +373,11 @@ a:hover {
   border-color: var(--border-strong);
 }
 
+.icon-btn.icon-only {
+  width: 36px;
+  padding: 0;
+}
+
 /* Sections */
 .section {
   padding: 64px 0;
@@ -1143,6 +1148,10 @@ pre.code-block {
   .btn,
   .icon-btn {
     min-height: 44px;
+  }
+
+  .icon-btn.icon-only {
+    width: 44px;
   }
 
   .seg-toggle button {

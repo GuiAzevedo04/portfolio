@@ -32,7 +32,6 @@
       themeAuto: 'Theme: Auto',
       themeLight: 'Theme: Light',
       themeDark: 'Theme: Dark',
-      themeAria: 'Toggle color theme',
       langAria: 'Language selector'
     },
     home: {
@@ -164,7 +163,6 @@
       themeAuto: 'Tema: Auto',
       themeLight: 'Tema: Claro',
       themeDark: 'Tema: Escuro',
-      themeAria: 'Alternar tema de cores',
       langAria: 'Seletor de idioma'
     },
     home: {
