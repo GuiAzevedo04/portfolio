@@ -80,25 +80,25 @@
           <h2 id="about-resume-heading" data-i18n="about.resumeTitle">Resume</h2>
           <p class="section-subtitle" data-i18n="about.resumeSubtitle">Choose the resume language below independently of the site language. On mobile browsers, use Open or Download.</p>
         </div>
-        <div class="resume-viewer">
-          <div class="resume-toolbar">
-            <div class="resume-toolbar-meta">
-              <div class="seg-toggle" role="group" data-i18n-aria="about.resumeLangAria" aria-label="Resume language">
-                <button type="button" data-resume-lang-btn="en" aria-pressed="true">EN</button>
-                <button type="button" data-resume-lang-btn="pt" aria-pressed="false">PT</button>
-              </div>
-              <span class="resume-file-label" id="resume-file-label">resume-en.pdf</span>
-            </div>
-            <div class="resume-toolbar-actions">
-              <a class="btn btn-primary" id="resume-open-link" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="about.openPdf">Open PDF</span>
-                <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
-              </a>
-              <a class="btn" id="resume-download-link" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadPdf">Download PDF</a>
+        <div class="resume-toolbar">
+          <div class="resume-toolbar-meta">
+            <span class="resume-lang-label" data-i18n="about.resumeLangLabel">Resume language</span>
+            <div class="seg-toggle resume-lang-toggle" role="group" data-i18n-aria="about.resumeLangAria" aria-label="Resume language">
+              <button type="button" data-resume-lang-btn="en" aria-pressed="true">English</button>
+              <button type="button" data-resume-lang-btn="pt" aria-pressed="false">Português</button>
             </div>
           </div>
+          <div class="resume-toolbar-actions">
+            <a class="btn btn-primary" id="resume-open-link" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="about.openPdf">Open PDF</span>
+              <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+            </a>
+            <a class="btn" id="resume-download-link" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadPdf">Download PDF</a>
+          </div>
+        </div>
+        <div class="resume-viewer">
           <div class="resume-stage" id="resume-viewer-stage">
-            <object class="resume-embed" data="../assets/resume/resume-en.pdf#view=FitH" type="application/pdf" aria-label="Embedded resume PDF preview (English)">
+            <object class="resume-embed" data="../assets/resume/resume-en.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=Fit" type="application/pdf" aria-label="Embedded resume PDF preview (English)">
               <div class="resume-fallback">
                 <p data-i18n="about.pdfFallbackText">Inline PDF preview is not available in this browser (or the PDF file has not been uploaded yet).</p>
                 <div class="resume-fallback-actions">

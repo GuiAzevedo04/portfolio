@@ -359,16 +359,13 @@
       ? 'Guilherme-Azevedo-Curriculo-PT.pdf'
       : 'Guilherme-Azevedo-Resume-EN.pdf';
     var pdfHref = '../assets/resume/' + fileName;
-    var embedSrc = pdfHref + '#view=FitH';
+    var embedSrc = pdfHref + '#toolbar=0&navpanes=0&scrollbar=0&view=Fit';
     var ariaLabel = pdfLang === 'pt' ? dict.about.pdfAriaPt : dict.about.pdfAriaEn;
 
     document.querySelectorAll('[data-resume-lang-btn]').forEach(function (btn) {
       var isSelected = btn.getAttribute('data-resume-lang-btn') === pdfLang;
       btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
     });
-
-    var fileLabel = document.getElementById('resume-file-label');
-    if (fileLabel) fileLabel.textContent = fileName;
 
     var openLink = document.getElementById('resume-open-link');
     if (openLink) openLink.setAttribute('href', pdfHref);
