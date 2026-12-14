@@ -301,6 +301,44 @@
 
     updateThemeButton();
     renderHomeProjects(lang, dict);
+    syncResumeViewer(lang, dict);
+  }
+
+  function syncResumeViewer(lang, dict) {
+    var stage = document.getElementById('resume-viewer-stage');
+    if (!stage) return;
+
+    var fileName = lang === 'pt' ? 'resume-pt.pdf' : 'resume-en.pdf';
+    var pdfHref = '../assets/resume/' + fileName;
+    var embedSrc = pdfHref + '#view=FitH';
+
+    var fileLabel = document.getElementById('resume-file-label');
+    if (fileLabel) fileLabel.textContent = fileName;
+
+    var openLink = document.getElementById('resume-open-link');
+    if (openLink) openLink.setAttribute('href', pdfHref);
+
+    var fallbackOpen = document.getElementById('resume-fallback-open');
+    if (fallbackOpen) fallbackOpen.setAttribute('href', pdfHref);
+
+    var obj = stage.querySelector('object.resume-embed');
+    if (!obj) return;
+
+    obj.setAttribute('aria-label', dict.about.pdfAria);
+    if (obj.getAttribute('data') === embedSrc) return;
+
+    // Recreate <object> so browsers reload the swapped PDF instead of caching the prior data stream.
+    var newObj = document.createElement('object');
+    newObj.className = 'resume-embed';
+    newObj.setAttribute('type', 'application/pdf');
+    newObj.setAttribute('data', embedSrc);
+    newObj.setAttribute('data-i18n-aria', 'about.pdfAria');
+    newObj.setAttribute('aria-label', dict.about.pdfAria);
+
+    while (obj.firstChild) {
+      newObj.appendChild(obj.firstChild);
+    }
+    stage.replaceChild(newObj, obj);
   }
 
   function setupLightbox() {

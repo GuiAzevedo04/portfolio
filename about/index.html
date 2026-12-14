@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Guilherme L. Azevedo</title>
-  <meta name="description" content="Background, Data Engineering experience, technical stack, and contact details for Guilherme L. Azevedo.">
+  <meta name="description" content="Background, embedded bilingual PDF resume preview, and contact details for Guilherme L. Azevedo.">
   <script>
     (function () {
       try {
@@ -63,114 +63,49 @@
         </nav>
         <h1 data-i18n="about.title">About</h1>
         <p class="page-lead" data-i18n="about.lead">Data Engineer working with Python, SQL, dbt, Airflow, and PostgreSQL/PostGIS — with strong roots in systems programming, Linux tooling, and dependency-light software.</p>
+        <div class="inline-links">
+          <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+          </a>
+          <a href="mailto:guilhermeazevedo2212@gmail.com">guilhermeazevedo2212@gmail.com</a>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container measure">
+    <section class="section" aria-labelledby="about-resume-heading">
+      <div class="container">
         <div class="section-header">
-          <h2 data-i18n="about.expTitle">Experience</h2>
+          <h2 id="about-resume-heading" data-i18n="about.resumeTitle">Resume</h2>
+          <p class="section-subtitle" data-i18n="about.resumeSubtitle">Automatically switches with the EN / PT selector. On mobile browsers, use Open or Download below.</p>
         </div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-top">
-              <h3 data-i18n="about.exp1Role">Data Engineering Intern / Junior Data Engineer</h3>
-              <span class="timeline-period" data-i18n="about.exp1Period">Current</span>
+        <div class="resume-viewer">
+          <div class="resume-toolbar">
+            <span class="resume-file-label" id="resume-file-label">resume-en.pdf</span>
+            <div class="resume-toolbar-actions">
+              <a class="btn btn-primary" id="resume-open-link" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="about.openPdf">Open PDF</span>
+                <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
+              </a>
+              <a class="btn" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadEn">Download EN</a>
+              <a class="btn" href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="about.downloadPt">Download PT</a>
             </div>
-            <p class="timeline-org" data-i18n="about.exp1Org">GeoBI Data Platform (Airflow + dbt)</p>
-            <ul class="clean-list">
-              <li data-i18n="about.exp1B1">Maintained and extended automated ingestion DAGs in Apache Airflow with explicit schema contracts and non-destructive table publishing.</li>
-              <li data-i18n="about.exp1B2">Developed and documented dbt staging, intermediate, and mart models over PostgreSQL/PostGIS.</li>
-              <li data-i18n="about.exp1B3">Collaborated on CI/CD checks, database grant policies, and runtime optimization on Linux VMs.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container measure">
-        <div class="section-header">
-          <h2 data-i18n="about.eduTitle">Education</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-top">
-              <h3 data-i18n="about.edu1Degree">B.Sc. in Computer Science / Computing (in progress or completed)</h3>
-              <span class="timeline-period" data-i18n="about.edu1Period">Undergraduate</span>
-            </div>
-            <p class="timeline-org" data-i18n="about.edu1Org">University / Institution</p>
-            <p class="section-subtitle" data-i18n="about.edu1Desc">Coursework and projects spanning compilers (Flex/Bison, Three-Address Code), databases, operating systems, and software engineering.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container measure">
-        <div class="section-header">
-          <h2 data-i18n="about.skillsTitle">Technical Stack</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3 data-i18n="about.skillData">Data &amp; Warehousing</h3>
-            <ul class="tag-list">
-              <li class="tag">PostgreSQL</li>
-              <li class="tag">PostGIS</li>
-              <li class="tag">dbt</li>
-              <li class="tag">Apache Airflow</li>
-              <li class="tag">SQL</li>
-              <li class="tag">GDAL / ogr2ogr</li>
-            </ul>
           </div>
-          <div class="skill-group">
-            <h3 data-i18n="about.skillBackend">Languages &amp; Systems</h3>
-            <ul class="tag-list">
-              <li class="tag">Python</li>
-              <li class="tag">C</li>
-              <li class="tag">Flex / Bison</li>
-              <li class="tag">JavaScript</li>
-              <li class="tag">HTML / CSS</li>
-              <li class="tag">Bash</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3 data-i18n="about.skillInfra">Platform &amp; Tooling</h3>
-            <ul class="tag-list">
-              <li class="tag">Linux</li>
-              <li class="tag">Docker</li>
-              <li class="tag">systemd</li>
-              <li class="tag">BlueZ D-Bus</li>
-              <li class="tag">Git / GitLab CI</li>
-              <li class="tag">GitHub Pages</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container measure">
-        <div class="section-header">
-          <h2 data-i18n="about.contactTitle">Contact &amp; Resume</h2>
-          <p class="section-subtitle" data-i18n="about.contactLead">Open to Data Engineering roles and conversations about data pipelines, SQL modeling, or systems tooling.</p>
-        </div>
-        <div class="hero-actions">
-          <div class="resume-pill">
-            <span class="resume-pill-label" data-i18n="home.resumePillLabel">Resume (PDF)</span>
-            <a href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="home.resumeEn">English</a>
-            <a href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="home.resumePt">Português</a>
-          </div>
-          <div class="inline-links">
-            <a href="https://github.com/GuiAzevedo04" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/guilherme-l-azevedo/" target="_blank" rel="noopener noreferrer">
-              <span>LinkedIn</span>
-              <svg class="icon-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h7v7"/><path d="M12.5 3.5l-8 8"/></svg>
-            </a>
-            <a href="mailto:guilhermeazevedo2212@gmail.com">guilhermeazevedo2212@gmail.com</a>
+          <div class="resume-stage" id="resume-viewer-stage">
+            <object class="resume-embed" data="../assets/resume/resume-en.pdf#view=FitH" type="application/pdf" data-i18n-aria="about.pdfAria" aria-label="Embedded resume PDF preview (English)">
+              <div class="resume-fallback">
+                <p data-i18n="about.pdfFallbackText">Inline PDF preview is not available in this browser (or the PDF file has not been uploaded yet).</p>
+                <div class="resume-fallback-actions">
+                  <a class="btn btn-primary" id="resume-fallback-open" href="../assets/resume/resume-en.pdf" target="_blank" rel="noopener noreferrer" data-i18n="about.openPdf">Open PDF</a>
+                  <a class="btn" href="../assets/resume/resume-en.pdf" download="Guilherme-Azevedo-Resume-EN.pdf" data-i18n="about.downloadEn">Download EN</a>
+                  <a class="btn" href="../assets/resume/resume-pt.pdf" download="Guilherme-Azevedo-Curriculo-PT.pdf" data-i18n="about.downloadPt">Download PT</a>
+                </div>
+              </div>
+            </object>
           </div>
         </div>
       </div>

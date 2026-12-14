@@ -9,7 +9,7 @@
       },
       about: {
         title: 'About — Guilherme L. Azevedo',
-        description: 'Background, Data Engineering experience, technical stack, and contact details for Guilherme L. Azevedo.'
+        description: 'Background, embedded bilingual PDF resume preview, and contact details for Guilherme L. Azevedo.'
       },
       melobuds: {
         title: 'Melobuds Taskbar Widget — Case Study | Guilherme L. Azevedo',
@@ -76,26 +76,13 @@
       breadcrumbCurrent: 'About',
       title: 'About',
       lead: 'Data Engineer working with Python, SQL, dbt, Airflow, and PostgreSQL/PostGIS — with strong roots in systems programming, Linux tooling, and dependency-light software.',
-      expTitle: 'Experience',
-      // EDIT: Customize your work experience details below.
-      exp1Role: 'Data Engineering Intern / Junior Data Engineer',
-      exp1Org: 'GeoBI Data Platform (Airflow + dbt)',
-      exp1Period: 'Current',
-      exp1B1: 'Maintained and extended automated ingestion DAGs in Apache Airflow with explicit schema contracts and non-destructive table publishing.',
-      exp1B2: 'Developed and documented dbt staging, intermediate, and mart models over PostgreSQL/PostGIS.',
-      exp1B3: 'Collaborated on CI/CD checks, database grant policies, and runtime optimization on Linux VMs.',
-      eduTitle: 'Education',
-      // EDIT: Customize your degree, university, and graduation period below.
-      edu1Degree: 'B.Sc. in Computer Science / Computing (in progress or completed)',
-      edu1Org: 'University / Institution',
-      edu1Period: 'Undergraduate',
-      edu1Desc: 'Coursework and projects spanning compilers (Flex/Bison, Three-Address Code), databases, operating systems, and software engineering.',
-      skillsTitle: 'Technical Stack',
-      skillData: 'Data & Warehousing',
-      skillBackend: 'Languages & Systems',
-      skillInfra: 'Platform & Tooling',
-      contactTitle: 'Contact & Resume',
-      contactLead: 'Open to Data Engineering roles and conversations about data pipelines, SQL modeling, or systems tooling.'
+      resumeTitle: 'Resume',
+      resumeSubtitle: 'Automatically switches with the EN / PT selector. On mobile browsers, use Open or Download below.',
+      openPdf: 'Open PDF',
+      downloadEn: 'Download EN',
+      downloadPt: 'Download PT',
+      pdfAria: 'Embedded resume PDF preview (English)',
+      pdfFallbackText: 'Inline PDF preview is not available in this browser (or the PDF file has not been uploaded yet).'
     },
     caseCommon: {
       breadcrumbHome: 'Home',
@@ -158,7 +145,7 @@
       },
       about: {
         title: 'Sobre — Guilherme L. Azevedo',
-        description: 'Trajetória, experiência em Engenharia de Dados, stack técnica e contato de Guilherme L. Azevedo.'
+        description: 'Resumo profissional, visualização do currículo em PDF bilíngue e contato de Guilherme L. Azevedo.'
       },
       melobuds: {
         title: 'Melobuds Taskbar Widget — Estudo de Caso | Guilherme L. Azevedo',
@@ -225,26 +212,13 @@
       breadcrumbCurrent: 'Sobre',
       title: 'Sobre',
       lead: 'Engenheiro de Dados com foco em Python, SQL, dbt, Airflow e PostgreSQL/PostGIS — com base sólida em programação de sistemas, ferramentas Linux e software enxuto.',
-      expTitle: 'Experiência',
-      // EDIT: Personalize sua experiência profissional abaixo.
-      exp1Role: 'Estagiário / Engenheiro de Dados Júnior',
-      exp1Org: 'Plataforma de Dados GeoBI (Airflow + dbt)',
-      exp1Period: 'Atual',
-      exp1B1: 'Manutenção e evolução de DAGs de ingestão no Apache Airflow com contratos explícitos de schema e publicação sem quebra de views dependentes.',
-      exp1B2: 'Desenvolvimento e documentação de modelos dbt nas camadas staging, intermediate e mart sobre PostgreSQL/PostGIS.',
-      exp1B3: 'Atuação em verificações de CI/CD, políticas de grants no banco e análise de desempenho em VMs Linux.',
-      eduTitle: 'Formação',
-      // EDIT: Personalize seu curso, universidade e período abaixo.
-      edu1Degree: 'Bacharelado em Ciência da Computação / Computação (em andamento ou concluído)',
-      edu1Org: 'Universidade / Instituição',
-      edu1Period: 'Graduação',
-      edu1Desc: 'Disciplinas e projetos envolvendo compiladores (Flex/Bison, Código de Três Endereços), bancos de dados, sistemas operacionais e engenharia de software.',
-      skillsTitle: 'Stack Técnica',
-      skillData: 'Dados e Warehousing',
-      skillBackend: 'Linguagens e Sistemas',
-      skillInfra: 'Plataforma e Ferramentas',
-      contactTitle: 'Contato e Currículo',
-      contactLead: 'Aberto a oportunidades em Engenharia de Dados e conversas sobre pipelines, modelagem SQL ou ferramentas de sistema.'
+      resumeTitle: 'Currículo',
+      resumeSubtitle: 'Alterna automaticamente com o seletor EN / PT. Em navegadores móveis, use Abrir ou Baixar abaixo.',
+      openPdf: 'Abrir PDF',
+      downloadEn: 'Baixar EN',
+      downloadPt: 'Baixar PT',
+      pdfAria: 'Visualização embutida do currículo em PDF (Português)',
+      pdfFallbackText: 'A visualização embutida de PDF não está disponível neste navegador (ou o arquivo PDF ainda não foi enviado).'
     },
     caseCommon: {
       breadcrumbHome: 'Início',
